@@ -39,7 +39,7 @@
 /* USER CODE BEGIN PD */
 
 /* ---- CONFIGURE THIS ---- */
-#define LINK_UART_HANDLE  huart1          // <--- change to your UART handle (huart3, huart7, etc.)
+#define LINK_UART_HANDLE  huart6          // <--- change to your UART handle (huart3, huart7, etc.)
 #define SAVE_FILENAME     "im11confe.JPG"    // file on the SD card to send
 /* ------------------------ */
 
@@ -133,7 +133,7 @@ void myprintf(const char *fmt, ...) {
   va_end(args);
 
   int len = strlen(buffer);
-  HAL_UART_Transmit(&huart2, (uint8_t*)buffer, len, -1);
+  HAL_UART_Transmit(&huart1, (uint8_t*)buffer, len, -1);
 
 }
 
@@ -894,7 +894,7 @@ uint8_t recibir_comando_pc(void){
 	//**********************************************************************************************************************
 
 	myprintf("Esperando comando de la PC... \n");
-	HAL_StatusTypeDef status_rec = HAL_UART_Receive(&huart6,cab,11,2500);
+	HAL_StatusTypeDef status_rec = HAL_UART_Receive(&huart1,cab,11,2500);
 	//myprintf("%02X %02X %02X %02X \n",cab[0],cab[1],cab[2],cab[3]);
 	//myprintf("%02X %02X %02X %02X \n",cab[4],cab[5],cab[6],cab[7]);
 	//myprintf("%02X %02X %02X  \n",cab[8],cab[9],cab[10]);
